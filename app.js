@@ -1,16 +1,17 @@
 (() => {
-  const TOTAL = 66;
   const homeScreen = document.querySelector('#home-screen');
   const cardScreen = document.querySelector('#card-screen');
   const completeScreen = document.querySelector('#complete-screen');
   const progress = document.querySelector('#progress');
   const card = document.querySelector('#card');
   const equation = document.querySelector('#equation');
+  const answerButtons = document.querySelector('#answer-buttons');
   const confetti = document.querySelector('#confetti');
 
   let cards = [];
   let current = 0;
   let audioContext;
+  let isAdvancing = false;
 
   const shuffle = (items) => {
     for (let index = items.length - 1; index > 0; index -= 1) {
@@ -25,6 +26,7 @@
     for (let first = 0; first <= 10; first += 1) {
       const maxSecond = operation === 'addition' ? 10 - first : first;
       for (let second = 0; second <= maxSecond; second += 1) {
+        if (first === 0 && second === 0) continue;
         result.push({ first, second, operation });
       }
     }
@@ -39,8 +41,73 @@
     const problem = cards[current];
     const sign = problem.operation === 'addition' ? '+' : '−';
     equation.textContent = `${problem.first} ${sign} ${problem.second}`;
-    progress.textContent = `${current + 1} / ${TOTAL}`;
-    card.setAttribute('aria-label', 'タップして次の問題へ');
+    progress.textContent = `${current + 1} / ${cards.length}`;
+    answerButtons.replaceChildren();
+    const answers = [1, 2, 3, 4, 5, 6, 7, 8, 9, null, 0, 10];
+    answers.forEach((answer) => {
+      if (answer === null) {
+        const spacer = document.createElement('span');
+        spacer.className = 'answer-spacer';
+        spacer.setAttribute('aria-hidden', 'true');
+        answerButtons.append(spacer);
+        return;
+      }
+      const button = document.createElement('button');
+      button.className = 'answer-button';
+      button.type = 'button';
+      button.textContent = answer;
+      button.setAttribute('aria-label', `${answer}`);
+      button.addEventListener('click', () => selectAnswer(answer, button));
+      answerButtons.append(button);
+    });
+  };
+
+  const showStarBurst = (button) => {
+    const burst = document.createElement('div');
+    burst.className = 'star-burst';
+    burst.setAttribute('aria-hidden', 'true');
+    const colors = ['#ffe45c', '#ffbd3d', '#fff7bd', '#ff8d45'];
+    for (let index = 0; index < 14; index += 1) {
+      const star = document.createElement('span');
+      star.style.setProperty('--angle', `${index * (360 / 14) + Math.random() * 14}deg`);
+      star.style.setProperty('--distance', `${52 + Math.random() * 42}px`);
+      star.style.setProperty('--size', `${12 + Math.random() * 16}px`);
+      star.style.setProperty('--delay', `${Math.random() * 45}ms`);
+      star.style.background = colors[index % colors.length];
+      burst.append(star);
+    }
+    button.append(burst);
+  };
+
+  const selectAnswer = (answer, button) => {
+    if (isAdvancing) return;
+
+    const problem = cards[current];
+    const correctAnswer = problem.operation === 'addition'
+      ? problem.first + problem.second
+      : problem.first - problem.second;
+
+    if (answer !== correctAnswer) {
+      button.disabled = true;
+      button.classList.add('is-incorrect');
+      return;
+    }
+
+    isAdvancing = true;
+    button.disabled = true;
+    button.classList.add('is-correct');
+    showStarBurst(button);
+    window.setTimeout(() => {
+      current += 1;
+      isAdvancing = false;
+      if (current === cards.length) {
+        showOnly(completeScreen);
+        makeConfetti();
+        playChime();
+        return;
+      }
+      drawQuestion();
+    }, 300);
   };
 
   const playChime = () => {
@@ -85,23 +152,13 @@
   const start = (operation) => {
     cards = makeCards(operation);
     current = 0;
+    isAdvancing = false;
     showOnly(cardScreen);
     drawQuestion();
   };
 
   document.querySelectorAll('[data-operation]').forEach((button) => {
     button.addEventListener('click', () => start(button.dataset.operation));
-  });
-
-  card.addEventListener('click', () => {
-    current += 1;
-    if (current === TOTAL) {
-      showOnly(completeScreen);
-      makeConfetti();
-      playChime();
-      return;
-    }
-    drawQuestion();
   });
 
   document.querySelector('#back-home').addEventListener('click', () => {

@@ -60,14 +60,53 @@ h1, h2 { margin: 0; font-size: clamp(42px, 8vw, 76px); letter-spacing: .06em; }
   flex: 1;
   width: 100%;
   min-height: 0;
-  border: 0;
   background: #fff;
   color: #141414;
-  cursor: pointer;
   display: grid;
   place-items: center;
 }
 .equation { font-size: clamp(92px, min(23vw, 30vh), 260px); font-weight: 700; line-height: 1; letter-spacing: .04em; }
+.answer-buttons {
+  width: min(100%, 720px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 20px);
+}
+.answer-button {
+  position: relative;
+  min-height: clamp(66px, 12vh, 108px);
+  border: 1px solid #0c68a8;
+  border-radius: 16px;
+  background: linear-gradient(#3c9fe0, #2185d0);
+  color: #fff;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .32), 0 8px 0 #146cae, 0 10px 15px rgba(0, 0, 0, .14);
+  cursor: pointer;
+  font-size: clamp(32px, 6vw, 52px);
+  font-weight: 700;
+  line-height: 1;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.answer-button:active, .answer-button.is-incorrect, .answer-button.is-correct {
+  transform: translateY(7px);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .22), 0 1px 0 #146cae;
+}
+.answer-button:disabled { cursor: default; opacity: 1; }
+.star-burst { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.star-burst span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--size);
+  aspect-ratio: 1;
+  background: #ffd94a;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 56%, 79% 92%, 50% 70%, 21% 92%, 32% 56%, 2% 35%, 39% 35%);
+  animation: answer-star .3s cubic-bezier(.16, .85, .3, 1.25) var(--delay) both;
+}
+@keyframes answer-star {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(.35) rotate(var(--angle)); }
+  to { opacity: 1; transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(var(--distance) * -1)) scale(1); }
+}
 .complete-screen { position: relative; overflow: hidden; }
 .complete-screen > *:not(.confetti) { position: relative; z-index: 1; }
 .celebration-copy { animation: celebrate-pop .55s cubic-bezier(.18, 1.45, .45, 1) both; }
@@ -81,4 +120,6 @@ h1, h2 { margin: 0; font-size: clamp(42px, 8vw, 76px); letter-spacing: .06em; }
 @media (max-width: 560px) {
   .choice-buttons { grid-template-columns: minmax(220px, 1fr); width: min(100%, 380px); }
   .choice-button { min-height: 118px; border-radius: 24px; }
+  .answer-buttons { gap: 10px; }
+  .answer-button { border-radius: 16px; }
 }
