@@ -53,6 +53,7 @@ h1, h2 { margin: 0; font-size: clamp(42px, 8vw, 76px); letter-spacing: .06em; }
 .addition { background: #2185d0; }
 .subtraction { background: #ec8a24; }
 .back-home { min-height: 104px; background: #525a64; font-size: clamp(28px, 4vw, 46px); }
+.complete-screen .back-home { background: rgba(47, 55, 64, .82); backdrop-filter: blur(3px); }
 .history-button {
   min-height: 72px;
   padding: 14px 34px;
