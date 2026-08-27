@@ -53,9 +53,25 @@ h1, h2 { margin: 0; font-size: clamp(42px, 8vw, 76px); letter-spacing: .06em; }
 .addition { background: #2185d0; }
 .subtraction { background: #ec8a24; }
 .back-home { min-height: 104px; background: #525a64; font-size: clamp(28px, 4vw, 46px); }
+.history-button {
+  min-height: 72px;
+  padding: 14px 34px;
+  border: 3px solid #2185d0;
+  border-radius: 18px;
+  background: #fff;
+  color: #2185d0;
+  box-shadow: 0 5px 0 #b4d9ef;
+  cursor: pointer;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 700;
+}
+.history-button:active { transform: translateY(4px); box-shadow: 0 1px 0 #b4d9ef; }
 
 .card-screen { display: flex; flex-direction: column; }
-.progress { margin: 0; min-height: 1.5em; text-align: center; color: #5d6570; font-size: clamp(20px, 2.6vw, 32px); font-weight: 700; }
+.progress { width: min(100%, 720px); margin: 0 auto 8px; }
+.progress-bar { height: clamp(14px, 2vw, 20px); overflow: hidden; border-radius: 999px; background: #dce8ef; box-shadow: inset 0 2px 3px rgba(0, 0, 0, .12); }
+.progress-fill { display: block; width: 100%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #2185d0, #55b3e8); transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+.progress-label { margin: 5px 0 0; text-align: right; color: #71808c; font-size: clamp(13px, 1.8vw, 18px); font-weight: 700; }
 .card {
   flex: 1;
   width: 100%;
@@ -108,9 +124,35 @@ h1, h2 { margin: 0; font-size: clamp(42px, 8vw, 76px); letter-spacing: .06em; }
   to { opacity: 1; transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(var(--distance) * -1)) scale(1); }
 }
 .complete-screen { position: relative; overflow: hidden; }
-.complete-screen > *:not(.confetti) { position: relative; z-index: 1; }
+.complete-screen > *:not(.confetti):not(.completion-stars) { position: relative; z-index: 3; }
+.completion-stars { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+.completion-star {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--size);
+  aspect-ratio: 1;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 56%, 79% 92%, 50% 70%, 21% 92%, 32% 56%, 2% 35%, 39% 35%);
+  animation: completion-star-arrive .6s cubic-bezier(.18, 1.35, .38, 1) var(--delay) both, completion-star-twinkle 1.1s ease-in-out calc(var(--delay) + .6s) infinite;
+}
+@keyframes completion-star-arrive {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(.12) rotate(-50deg); }
+  to { opacity: 1; transform: translate(-50%, -50%) translate(var(--x), var(--y)) scale(1) rotate(0); }
+}
+@keyframes completion-star-twinkle {
+  0%, 100% { transform: translate(-50%, -50%) translate(var(--x), var(--y)) scale(1) rotate(0); }
+  50% { transform: translate(-50%, -50%) translate(var(--x), var(--y)) scale(1.18) rotate(15deg); }
+}
 .celebration-copy { animation: celebrate-pop .55s cubic-bezier(.18, 1.45, .45, 1) both; }
 .celebration-copy p { margin: 0 0 12px; color: #ec6e1d; font-size: clamp(30px, 5vw, 52px); font-weight: 800; }
+.celebration-copy .elapsed-time { margin: 26px 0 0; color: #5d6570; font-size: clamp(22px, 3.5vw, 34px); }
+.history-screen { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.history-list { width: min(100%, 720px); margin: 0; padding: 0; overflow: auto; list-style: none; }
+.history-entry, .history-empty { padding: 18px 20px; border-bottom: 2px solid #dce8ef; }
+.history-entry { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; font-size: clamp(18px, 2.5vw, 26px); }
+.history-entry strong { color: #2185d0; white-space: nowrap; }
+.history-entry span { color: #4d5964; text-align: right; }
+.history-empty { color: #5d6570; text-align: center; font-size: clamp(20px, 3vw, 28px); }
 @keyframes celebrate-pop { from { opacity: 0; transform: scale(.45) rotate(-5deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
 .confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .piece { position: absolute; width: var(--width); height: var(--height); border-radius: var(--roundness); animation: fall var(--duration) cubic-bezier(.2, .7, .4, 1) forwards; }
