@@ -1,0 +1,9 @@
+{
+  "name": "計算カード",
+  "short_name": "計算カード",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "lang": "ja"
+}

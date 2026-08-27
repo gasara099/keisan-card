@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>計算カード</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="app" class="app" aria-live="polite">
+      <section id="home-screen" class="screen home-screen">
+        <h1>計算カード</h1>
+        <div class="choice-buttons">
+          <button class="choice-button addition" type="button" data-operation="addition">たしざん</button>
+          <button class="choice-button subtraction" type="button" data-operation="subtraction">ひきざん</button>
+        </div>
+      </section>
+
+      <section id="card-screen" class="screen card-screen is-hidden" aria-label="計算問題">
+        <p id="progress" class="progress"></p>
+        <button id="card" class="card" type="button" aria-label="問題を表示">
+          <span id="equation" class="equation"></span>
+        </button>
+      </section>
+
+      <section id="complete-screen" class="screen complete-screen is-hidden">
+        <div id="confetti" class="confetti" aria-hidden="true"></div>
+        <div class="celebration-copy">
+          <p>すごい！</p>
+          <h2>ぜんぶできたね！</h2>
+        </div>
+        <button id="back-home" class="back-home" type="button">もどる</button>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
