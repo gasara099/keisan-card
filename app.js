@@ -89,6 +89,7 @@
       const item = document.createElement('li');
       item.className = 'history-entry';
       const kind = document.createElement('strong');
+      kind.className = entry.operation === 'addition' ? 'history-addition' : 'history-subtraction';
       kind.textContent = entry.operation === 'addition' ? 'たしざん' : 'ひきざん';
       const details = document.createElement('span');
       details.textContent = `${formatCompletedAt(entry.completedAt)}　${formatDuration(entry.duration)}`;
