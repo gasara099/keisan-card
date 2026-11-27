@@ -50,6 +50,7 @@ h1, h2 { margin: 0; font-size: clamp(42px, 8vw, 76px); letter-spacing: .06em; }
 }
 
 .choice-button:active, .back-home:active { transform: translateY(7px); box-shadow: 0 1px 0 rgba(0, 0, 0, .18); }
+.choice-detail { display: block; margin-bottom: 8px; font-size: .5em; }
 .addition { background: #2185d0; }
 .subtraction { background: #ec8a24; }
 .back-home { min-height: 104px; background: #525a64; font-size: clamp(28px, 4vw, 46px); }
@@ -150,8 +151,7 @@ h1, h2 { margin: 0; font-size: clamp(42px, 8vw, 76px); letter-spacing: .06em; }
 .history-screen { display: flex; flex-direction: column; align-items: center; gap: 28px; }
 .history-list { width: min(100%, 720px); margin: 0; padding: 0; overflow: auto; list-style: none; }
 .history-entry, .history-empty { padding: 18px 20px; border-bottom: 2px solid #dce8ef; }
-.history-entry { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; font-size: clamp(18px, 2.5vw, 26px); }
-.history-entry strong { white-space: nowrap; }
+.history-entry { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; font-size: clamp(18px, 2.5vw, 26px); }
 .history-entry strong.history-addition { color: #2185d0; }
 .history-entry strong.history-subtraction { color: #ec8a24; }
 .history-entry span { color: #4d5964; text-align: right; }

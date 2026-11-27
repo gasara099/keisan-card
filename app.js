@@ -16,6 +16,25 @@
 
   const HISTORY_KEY = 'keisan-card-history';
   const MAX_HISTORY_ENTRIES = 100;
+  const basicAnswers = [1, 2, 3, 4, 5, 6, 7, 8, 9, null, 0, 10];
+  const modes = {
+    addition: {
+      label: 'たしざん', isAddition: true,
+      firstRange: [0, 10], secondRange: [0, 10], answers: basicAnswers,
+    },
+    subtraction: {
+      label: 'ひきざん', isAddition: false,
+      firstRange: [0, 10], secondRange: [0, 10], answers: basicAnswers,
+    },
+    'addition-carry': {
+      label: 'くりあがりの たしざん', isAddition: true,
+      firstRange: [2, 9], secondRange: [2, 9], answers: [11, 12, 13, 14, 15, 16, 17, 18],
+    },
+    'subtraction-borrow': {
+      label: 'くりさがりの ひきざん', isAddition: false,
+      firstRange: [11, 18], secondRange: [2, 9], answers: [2, 3, 4, 5, 6, 7, 8, 9],
+    },
+  };
 
   let cards = [];
   let current = 0;
@@ -35,11 +54,13 @@
   };
 
   const makeCards = (operation) => {
+    const mode = modes[operation];
     const result = [];
-    for (let first = 0; first <= 10; first += 1) {
-      const maxSecond = operation === 'addition' ? 10 - first : first;
-      for (let second = 0; second <= maxSecond; second += 1) {
+    for (let first = mode.firstRange[0]; first <= mode.firstRange[1]; first += 1) {
+      for (let second = mode.secondRange[0]; second <= mode.secondRange[1]; second += 1) {
         if (first === 0 && second === 0) continue;
+        const answer = mode.isAddition ? first + second : first - second;
+        if (!mode.answers.includes(answer)) continue;
         result.push({ first, second, operation });
       }
     }
@@ -89,8 +110,9 @@
       const item = document.createElement('li');
       item.className = 'history-entry';
       const kind = document.createElement('strong');
-      kind.className = entry.operation === 'addition' ? 'history-addition' : 'history-subtraction';
-      kind.textContent = entry.operation === 'addition' ? 'たしざん' : 'ひきざん';
+      const mode = modes[entry.operation];
+      kind.className = mode.isAddition ? 'history-addition' : 'history-subtraction';
+      kind.textContent = mode.label;
       const details = document.createElement('span');
       details.textContent = `${formatCompletedAt(entry.completedAt)}　${formatDuration(entry.duration)}`;
       item.append(kind, details);
@@ -100,7 +122,8 @@
 
   const drawQuestion = () => {
     const problem = cards[current];
-    const sign = problem.operation === 'addition' ? '+' : '−';
+    const mode = modes[problem.operation];
+    const sign = mode.isAddition ? '+' : '−';
     equation.textContent = `${problem.first} ${sign} ${problem.second}`;
     progressLabel.textContent = `${current + 1} / ${cards.length}`;
     progressBar.setAttribute('aria-valuemax', cards.length);
@@ -108,7 +131,7 @@
     progressFill.style.transform = `scaleX(${current / cards.length})`;
     hadIncorrectAnswer = false;
     answerButtons.replaceChildren();
-    const answers = [1, 2, 3, 4, 5, 6, 7, 8, 9, null, 0, 10];
+    const answers = mode.answers;
     answers.forEach((answer) => {
       if (answer === null) {
         const spacer = document.createElement('span');
@@ -148,7 +171,7 @@
     if (isAdvancing) return;
 
     const problem = cards[current];
-    const correctAnswer = problem.operation === 'addition'
+    const correctAnswer = modes[problem.operation].isAddition
       ? problem.first + problem.second
       : problem.first - problem.second;
 
