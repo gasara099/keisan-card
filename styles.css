@@ -91,6 +91,7 @@ h1, h2 { margin: 0; font-size: clamp(42px, 8vw, 76px); letter-spacing: .06em; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(12px, 2vw, 20px);
 }
+.answer-buttons-four-columns { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .answer-button {
   position: relative;
   min-height: clamp(66px, 12vh, 108px);

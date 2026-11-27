@@ -132,6 +132,7 @@
     hadIncorrectAnswer = false;
     answerButtons.replaceChildren();
     const answers = mode.answers;
+    answerButtons.classList.toggle('answer-buttons-four-columns', answers.length === 8);
     answers.forEach((answer) => {
       if (answer === null) {
         const spacer = document.createElement('span');
